@@ -254,9 +254,11 @@ h2 span{
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        border-radius: 5px;
     }
     .product-cards img{
         height: 150px;
+        border-radius: 5px;
     }
     .product-cards div{
         display: flex;
