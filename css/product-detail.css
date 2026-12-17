@@ -1,6 +1,6 @@
 /* defult css */
 .display-none{
-    display: none;
+    display: none !important;
 }
 /* product page css */
 .product{
