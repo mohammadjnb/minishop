@@ -15,8 +15,13 @@ function productFinder(selctor ,a){
     return product;
 };
 
-// display changer for buttons of quantity and add to cart
+// cart counter 
 
+function cartCounter(){
+    const cartCount = document.querySelector("#wishlist-count")
+
+    cartCount.textContent = cart.length
+};
 
 // product section generator
 
@@ -83,6 +88,8 @@ function productFinder(selctor ,a){
         quantitybuttons.classList.remove("display-none");
         quantitybuttons.classList.add("quantity-btn-countainer");
         quantityCount.textContent = 1;
+
+        cartCounter()
     });
 }
 
@@ -115,6 +122,9 @@ function productFinder(selctor ,a){
 
             cart.splice(index , 1);
         }
-        console.log(cart)
     });
-}
+};
+
+// my cart counter
+
+cartCounter()
