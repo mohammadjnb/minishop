@@ -12,7 +12,7 @@
 .product-images{
     display: flex;
 }
-.secendery-img{
+.secondery-img{
     width: 100px;
     height: 100px;
     object-fit: cover;
@@ -22,6 +22,9 @@
     width: 300px;
     height: 300px;
     border-radius: 20px;
+}
+.active-img-class{
+    border: solid 5px green;
 }
 .quantity-btn-countainer{
     display: flex;

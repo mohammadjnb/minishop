@@ -128,3 +128,22 @@ function cartCounter(){
 // my cart counter
 
 cartCounter()
+
+// image's action
+
+{
+    const images = document.querySelector(".img-countainer")
+    const seconderyImage = document.querySelectorAll(".secondery-img");
+
+    images.addEventListener("click" , (event) =>{
+        const image = event.target.closest(".secondery-img");
+        const activeImage = document.querySelector(".active-img");
+
+        seconderyImage.forEach(image => {
+            image.classList.remove("active-img-class")
+        });
+
+        activeImage.src = image.src;
+        image.classList.add("active-img-class")
+    });
+}
