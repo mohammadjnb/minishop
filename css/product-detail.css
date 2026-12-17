@@ -1,0 +1,52 @@
+/* defult css */
+.display-none{
+    display: none;
+}
+/* product page css */
+.product{
+    width: 960px;
+    display: flex;
+    justify-self: center;
+    gap: 20px;
+}
+.product-images{
+    display: flex;
+}
+.secendery-img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+.active-img{
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+}
+.quantity-btn-countainer{
+    display: flex;
+}
+.plus-btn,
+.minus-btn{
+    width: 20px;
+    height: 20px;
+    margin: 8px;
+    color: darkblue;
+    background-color: white;
+    border-radius: 5px;
+    border: solid 1px darkblue; 
+}
+
+/* about product section css*/
+.about-product{
+    width: 960px;
+    display: flex;
+    justify-self: center;
+}
+.title-countainer{
+    display: flex;
+    border-bottom: 3px solid black;
+}
+.product-titles{
+    font-size: 18px;
+}

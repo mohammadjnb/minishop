@@ -1,46 +1,6 @@
 // value's
 
-const products = [
-  {
-    id: "brasb",
-    sticker: "popular",
-    name: "Wireless Headphone",
-    image: "../assets/picture/headphones.webp",
-    price: 50,
-    upTitle: "AUDIO",
-    subTitle: "Rich Sound, all-day comfort",
-    quantity: 0,
-  },
-  {
-    id: "zkjyv",
-    sticker: "new",
-    name: "Everyday Sneakers",
-    image: "../assets/picture/snekers.webp",
-    price: 80,
-    upTitle: "FOOT WEAR",
-    subTitle: "Fresh steps, effortless style",
-    quantity: 0,
-  },
-  {
-    id: "czcqw",
-    name: "Clasic Wriswatch",
-    image: "../assets/picture/watch.webp",
-    price: 120,
-    upTitle: "ACCSESORIES",
-    subTitle: "Timeless Looks For Everyday",
-    quantity: 0,
-  },
-  {
-    id: "qobuz",
-    name: "Urban Backpack",
-    image: "../assets/picture/images.webp",
-    price: 35,
-    upTitle: "LIFESTYLE",
-    subTitle: "Made For Wherever You Go",
-    quantity: 0,
-  },
-];
-
+const products =JSON.parse( localStorage.getItem("productss"))
 const cart = [];
 const productInCart = document.getElementById("product-in-cart");
 
@@ -159,33 +119,45 @@ function totalItems (a){
   
   products.forEach((product) => {
     const creatCards = document.createElement("div");
+    const creatLink =document.createElement("a")
     const creatStciker = document.createElement("p");
     const creatImg = document.createElement("img");
     const creatUpperPragraph = document.createElement("p");
     const creatPragraph = document.createElement("p");
     const creatLowerPragraph = document.createElement("p");
+
     const creatDivCtn = document.createElement("div");
     const creatPrice = document.createElement("p");
     const creatButton = document.createElement("button");
   
     creatCards.className = "product-cards";
+    creatCards.id = product.id ;
+
+    const link = creatCards.appendChild(creatLink);
+    link.className = "product-detial-link";
+    
+    const url = new URL("./product-detail.html" , window.location.href)
+    url.searchParams.set("product", product.id);
+    url.searchParams.set("name", product.name);
+
+    link.href = url.href
   
-    const sticker = creatCards.appendChild(creatStciker);
+    const sticker = link.appendChild(creatStciker);
     sticker.textContent = product.sticker;
     sticker.className = "sticker";
   
-    const img = creatCards.appendChild(creatImg);
+    const img = link.appendChild(creatImg);
     img.src = product.image;
   
-    const upperPragraph = creatCards.appendChild(creatUpperPragraph);
+    const upperPragraph = link.appendChild(creatUpperPragraph);
     upperPragraph.textContent = product.upTitle;
     upperPragraph.className = "upper-pragraph m-8";
   
-    const paragraph = creatCards.appendChild(creatPragraph);
+    const paragraph = link.appendChild(creatPragraph);
     paragraph.textContent = product.name;
     paragraph.className = "pragraph m-8";
   
-    const lowerPragraph = creatCards.appendChild(creatLowerPragraph);
+    const lowerPragraph = link.appendChild(creatLowerPragraph);
     lowerPragraph.textContent = product.subTitle;
     lowerPragraph.className = "lower-pragraph m-8";
   
@@ -240,6 +212,7 @@ function totalItems (a){
   
       const totalItem = document.getElementById("wishlist-count")
       totalItem.textContent = totalItems(cart)
+      localStorage.setItem("cart", JSON.stringify(cart))
     });
   });
 }
@@ -272,6 +245,7 @@ productInCart.addEventListener("click", (event) => {
     const emptyState = document.getElementById("empty-state");
     emptyState.style.display = "flex";
   }
+  localStorage.setItem("cart", JSON.stringify(cart))
 });
 
 // claer cart button action
@@ -298,6 +272,7 @@ productInCart.addEventListener("click", (event) => {
       const emptyState = document.getElementById("empty-state");
       emptyState.style.display = "flex";
     }
+    localStorage.setItem("cart", JSON.stringify(cart))
   });
 }
 
@@ -333,6 +308,32 @@ productInCart.addEventListener("click", (event) => {
         const totalItem = document.getElementById("wishlist-count")
         totalItem.textContent = totalItems(cart)
       }
+      localStorage.setItem("cart", JSON.stringify(cart))
     };
   });
 }
+
+{
+ 
+  const productDetailLinks = document.querySelectorAll(".product-detial-link");
+
+  productDetailLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const productId = link.closest(".product-cards").id;
+
+      const selctedProduct = products.find(
+        (product) => product.id === productId
+      );
+
+      localStorage.setItem(
+        "selectedProduct",
+        JSON.stringify(selctedProduct)
+      );
+      localStorage.setItem("cart", JSON.stringify(cart))
+    });
+  });
+}
+
+
+
+

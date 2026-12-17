@@ -23,8 +23,12 @@
 .p-16{
     padding: 16px;
 }
+header{
+    height: 10dvh;
+}
 main{
     background-color: #fbf8f7;
+    height: 90dvh;
 }
 .dis-flex-content-middel{
     display: flex;
@@ -83,6 +87,9 @@ h2 span{
     margin: 8px;
     position: relative;
 }
+.product-cards a{
+    text-decoration: none;
+}
 .sticker{
     position: absolute;
     z-index: 1;
@@ -90,7 +97,7 @@ h2 span{
     padding: 2px 16px;
     margin: 5px;
     border-radius: 10px;
-
+    color: black;
 }
 .product-cards img{
     border-radius: 20px;
