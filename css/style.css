@@ -43,15 +43,21 @@ main{
 .dis-flex-countainer{
     width: 100%;
 }
+h1 a{
+    color: rgb(91, 91, 91);
+    text-decoration: none;
+}
 h1 span{
     color: #80946f;
 }
 #cart{
     display: flex;
+    text-decoration: none;
 }
 #cart p{
     text-align: center;
     align-content: center;
+    color: black;
 }
 #wishlist-count{
     background-color: #375c3f;

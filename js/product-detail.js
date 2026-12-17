@@ -6,6 +6,9 @@ import { productsMoreDetail } from "./data.js"
 
 // function's
 
+import { myCartShortCut } from "./utils.js";
+import { homePageShortCut } from "./utils.js";
+
 // product finder in array with id ------ a stand's for array
 
 function productFinder(selctor ,a){
@@ -30,6 +33,11 @@ function cartCounter(){
 
     cartCount.textContent = cart.length
 };
+
+// mycart shortcut
+
+myCartShortCut();
+homePageShortCut();
 
 // product section generator
 

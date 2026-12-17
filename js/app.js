@@ -6,6 +6,8 @@ const productInCart = document.getElementById("product-in-cart");
 
 // function's
 
+import { myCartShortCut } from "./utils.js"
+
 // product selector function
 
 function productSelctor(selctor , a) {
@@ -111,6 +113,10 @@ function objectRemover(index) {
 function totalItems (a){
   return a.length;
 };
+
+// mycart shortcut
+
+myCartShortCut()
 
 // product genrator
 

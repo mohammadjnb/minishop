@@ -1,0 +1,44 @@
+<html dir="ltr" lang="eng">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>mini shop</title>
+        <link rel="stylesheet" href="../css/style.css">
+        <script type="module" src="../js/mycart.js" defer></script>
+        <script type="module" src="../js/data.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <div class="dis-flex-content-space-between">
+                <h1><a href="" id="home-page">mini<span>shop</span></a></h1>
+                <div id="cart">
+                    <img src="" alt="">
+                    <p class="m-8">my cart</p>
+                    <div id="wishlist-count" class="m-8 p-4">0</div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <section id="shopping-cart" class="m-16 p-16 dis-flex-content-middel">
+                <div class="dis-flex-countainer">
+                    <div id="title">
+                        <p class="m-8">your pick's</p>
+                        <div id="title-countainer">
+                            <p class="m-8">Shopping Cart<span id="shopping-cart-count"></span></p>
+                            <div id="total-countainer">
+                                <p id="total-price" class="m-8"></p>
+                                <button id="clear-btn" class="m-8">clear all</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- shopping cart empty state -->
+                    <div id="empty-state">
+                        <img src="" alt="">
+                        <p>empty shopping cart</p>
+                    </div>
+                    <div id="product-in-cart"></div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
