@@ -46,10 +46,18 @@
     display: flex;
     justify-self: center;
 }
+.about-product div{
+    width: 100%;
+}
 .title-countainer{
     display: flex;
     border-bottom: 3px solid black;
 }
 .product-titles{
     font-size: 18px;
+}
+.active-title{
+    background-color: green;
+    color: white;
+    border-radius: 5px;
 }

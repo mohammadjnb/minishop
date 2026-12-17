@@ -15,6 +15,14 @@ function productFinder(selctor ,a){
     return product;
 };
 
+//class remover 
+
+function classRemover(elements , className){
+    elements.forEach(element =>{
+        element.classList.remove(className)
+    })
+};
+
 // cart counter 
 
 function cartCounter(){
@@ -71,6 +79,36 @@ function cartCounter(){
     const thirdImage = document.getElementById("third-image")
     thirdImage.src = product.image3
 })();
+
+// description section url reader
+
+(function (){
+    const url = new URLSearchParams(window.location.search)
+    const tab = url.get("tab")
+
+    const titles = document.querySelectorAll(".product-titles")
+    const description = document.querySelector(".description")
+    const product =  productFinder(selctedProduct.id , productsMoreDetail)
+
+    if (tab === "overviewTab"){
+        classRemover(titles , "active-title")
+        description.textContent = product.overView
+        const title = document.getElementById("overeview")
+        title.classList.add("active-title")
+    }
+    if (tab === "reviewTab"){
+        classRemover(titles , "active-title")
+        description.textContent = product.review
+        const title = document.getElementById("review")
+        title.classList.add("active-title")
+    }
+    if (tab === "specificationTab"){
+        classRemover(titles , "active-title")
+        description.textContent = product.specification
+        const title = document.getElementById("specification")
+        title.classList.add("active-title")
+    }
+}());
 
 // add to cart button action
 
@@ -139,11 +177,45 @@ cartCounter()
         const image = event.target.closest(".secondery-img");
         const activeImage = document.querySelector(".active-img");
 
-        seconderyImage.forEach(image => {
-            image.classList.remove("active-img-class")
-        });
+        if (!image) return;
+
+        classRemover(seconderyImage , "active-img-class")
 
         activeImage.src = image.src;
         image.classList.add("active-img-class")
+    });
+}
+
+// description section url , action and active class
+
+{
+    const titles = document.querySelector(".title-countainer");
+    const overViwes = document.querySelectorAll(".product-titles")
+    const description = document.querySelector(".description");
+
+    titles.addEventListener("click" , (event) =>{
+        // active class
+
+        const title = event.target.closest(".product-titles")
+
+        classRemover(overViwes , "active-title")
+        title.classList.add("active-title")
+        // action
+
+        const product =  productFinder(selctedProduct.id , productsMoreDetail)
+        if(title.id === "overeview"){
+            description.textContent = product.overView
+        }
+        if(title.id === "review"){
+            description.textContent = product.review
+        }
+        if(title.id === "specification"){
+            description.textContent = product.specification
+        }
+        // url
+
+        const url = new URL(window.location.href)
+        url.searchParams.set("tab",title.id +"Tab")
+        window.history.replaceState({},"",url)
     });
 }
