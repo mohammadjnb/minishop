@@ -1,8 +1,10 @@
 export function myCartShortCut (){
-    const link = document.getElementById("cart")
-    const url = new URL("./my-cart.html" , window.location.href)
+    const link = document.getElementById("cart");
+    const url = new URL("./my-cart.html" , window.location.href);
+    
 
-    link.href = url.href
+
+    link.href = url.href;
 };
 
 export function homePageShortCut (){

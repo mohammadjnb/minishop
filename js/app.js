@@ -1,7 +1,7 @@
 // value's
 
 const products =JSON.parse( localStorage.getItem("productss"))
-const cart = [];
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
 const productInCart = document.getElementById("product-in-cart");
 
 // function's
@@ -26,70 +26,32 @@ function productSelctor2(selctor , a , x) {
 
 // product card in shopping cart genrator function
 
-function renderCart(productInCart) {
-  cart.forEach((selected) => {
-    if (selected.quantity === 0) {
-      const productInCartCard = document.createElement("div");
-      const productInCartName = document.createElement("p");
-      const productInCartCountainer = document.createElement("div");
-      const productInCartCountCountainer = document.createElement("div");
-      const productInCartCountBtnPluss = document.createElement("button");
-      const productInCartCount = document.createElement("p");
-      const productInCartCountBtnMiness = document.createElement("button");
-      const productInCartPrice = document.createElement("p");
-      const productInCartRemove = document.createElement("button");
+function plusMinesbutton (btnCtn , product){
+  const buttonCountainer = btnCtn
+  const creatPMButton = document.createElement("div")
+  const creatPlusButton = document.createElement("button")
+  const creatQuantity = document.createElement("p")
+  const creatMinusButton = document.createElement("button")
 
-      const card = productInCart.appendChild(productInCartCard);
-      card.className = "cart-card m-16";
-      card.id = selected.id;
-
-      const name = productInCartCard.appendChild(productInCartName);
-      name.textContent = selected.name;
-      name.className = "product-cart-name p-8";
-
-      const countainer = productInCartCard.appendChild(productInCartCountainer);
-      countainer.className = "product-cart-countainer p-8";
-
-      const countCountainer = productInCartCountainer.appendChild(
-        productInCartCountCountainer,
-      );
-      countCountainer.className = "count-countainer";
-
-      const minessBtn = productInCartCountCountainer.appendChild(
-        productInCartCountBtnMiness,
-      );
-      minessBtn.className = "miness-btn";
-      minessBtn.id = selected.id + "3";
-      minessBtn.textContent = "-";
-
-      const count = productInCartCountCountainer.appendChild(productInCartCount);
-      count.className = "product-count m-8";
-      count.id = selected.id + "1";
-      count.textContent = 1;
-
-      const plussBtn = productInCartCountCountainer.appendChild(productInCartCountBtnPluss);
-      plussBtn.className = "pluss-btn";
-      plussBtn.id = selected.id + "2";
-      plussBtn.textContent = "+";
-
-      const price = productInCartCountainer.appendChild(productInCartPrice);
-      price.textContent = `$${selected.price}`;
-      price.className = "product-cart-price m-8";
-
-      const remove = productInCartCountainer.appendChild(productInCartRemove);
-      remove.textContent = "remove";
-      remove.id = selected.id;
-      remove.className = "remove-btn";
-
-      selected.quantity++;
-
-      return productInCart;
-    } else {
-      const count = document.getElementById(selected.id + "1");
-      count.textContent = selected.quantity;
-    }
-  });
-}
+  const countainer = buttonCountainer.appendChild(creatPMButton)
+  countainer.className = "count-countainer"
+  countainer.id = product.id + "countainer"
+  
+  const minusBtn = countainer.appendChild(creatMinusButton)
+  minusBtn.className = "minus-btn m-8";
+  minusBtn.id = product.id + "minus-btn"
+  minusBtn.textContent = "-"
+  
+  const quantity = countainer.appendChild(creatQuantity)
+  quantity.className = "m-8";
+  quantity.textContent = product.quantity;
+  quantity.id = product.id + "quantity";
+  
+  const plusBtn = countainer.appendChild(creatPlusButton)
+  plusBtn.className = "plus-btn m-8";
+  plusBtn.id = product.id + "plus-btn";
+  plusBtn.textContent = "+";
+};
 
 // total price function
 
@@ -114,9 +76,17 @@ function totalItems (a){
   return a.length;
 };
 
+// quantity update in product cards
+
+function quantityUpdate (product){
+  const quantity = document.getElementById(product.id + "quantity");
+  quantity.textContent = product.quantity;
+  localStorage.setItem("cart" , JSON.stringify(cart))
+};
+
 // mycart shortcut
 
-myCartShortCut()
+myCartShortCut();
 
 // product genrator
 
@@ -137,7 +107,7 @@ myCartShortCut()
     const creatButton = document.createElement("button");
   
     creatCards.className = "product-cards";
-    creatCards.id = product.id ;
+    creatCards.id = product.id + "product-card";
 
     const link = creatCards.appendChild(creatLink);
     link.className = "product-detial-link";
@@ -168,156 +138,23 @@ myCartShortCut()
     lowerPragraph.className = "lower-pragraph m-8";
   
     const divCtn = creatCards.appendChild(creatDivCtn);
-  
+    divCtn.className = "btn-ctn";
+    divCtn.id = product.id + "btn-ctn"
+    
     const price = divCtn.appendChild(creatPrice);
     price.textContent = `$${product.price}`;
     price.className = "m-8 price";
-  
+    
     const addToCartBtn = divCtn.appendChild(creatButton);
     addToCartBtn.textContent = "+ add to cart";
     addToCartBtn.className = "add-to-cart m-8";
     addToCartBtn.id = product.id;
-  
+    
     container.appendChild(creatCards);
   });
 }
 
-// product in cart's genrator
-
-{
-  const addToCart = document.getElementsByClassName("add-to-cart");
-  
-  Array.from(addToCart).forEach((button) => {
-    button.addEventListener("click", () => {
-      const selected = productSelctor(button.id , products);
-  
-      if (selected.quantity === 0) {
-        cart.push(selected);
-      } else {
-        selected.quantity++;
-      }
-      console.log(cart);
-  
-      const productInCart = document.getElementById("product-in-cart");
-      const emptyState = document.getElementById("empty-state");
-      if (cart.length === 0) {
-        productInCart.style.display = "none";
-      } else {
-        emptyState.style.display = "none";
-        productInCart.style.display = "block";
-  
-        renderCart(productInCart);
-      }
-  
-      // total price
-  
-      const totalValue = document.getElementById("total-price");
-      totalValue.textContent = `$${totalPrice(cart)}`;
-  
-      // total item's
-  
-      const totalItem = document.getElementById("wishlist-count")
-      totalItem.textContent = totalItems(cart)
-      localStorage.setItem("cart", JSON.stringify(cart))
-    });
-  });
-}
-
-// remove button's action ------ event deligation
-
-productInCart.addEventListener("click", (event) => {
-  const remove = event.target.closest(".remove-btn");
-  if (!remove) return;
-
-  const index = cart.findIndex((product) => product.id === remove.id);
-  for (const product of cart) {
-    if (product.id === remove.id) {
-      product.quantity = 0;
-    }
-  }
-  objectRemover(index);
-
-  remove.closest(".cart-card").remove();
-
-  const total = document.getElementById("total-price");
-  total.textContent = `$${totalPrice(cart)}`;
-
-  const totalItem = document.getElementById("wishlist-count")
-  totalItem.textContent = totalItems(cart)
-
-  if (cart.length === 0) {
-    productInCart.style.display = "none";
-
-    const emptyState = document.getElementById("empty-state");
-    emptyState.style.display = "flex";
-  }
-  localStorage.setItem("cart", JSON.stringify(cart))
-});
-
-// claer cart button action
-
-{
-  const claerBtn = document.getElementById("clear-btn");
-
-  claerBtn.addEventListener("click", () => {
-    for (const product of cart){
-      product.quantity = 0;
-    }
-    cart.length = 0;
-    productInCart.innerHTML = "";
-
-    const totalValue = document.getElementById("total-price");
-    totalValue.textContent = `$${totalPrice(cart)}`;
-
-    const totalItem = document.getElementById("wishlist-count")
-    totalItem.textContent = totalItems(cart)
-
-    if (cart.length === 0) {
-      productInCart.style.display = "none";
-
-      const emptyState = document.getElementById("empty-state");
-      emptyState.style.display = "flex";
-    }
-    localStorage.setItem("cart", JSON.stringify(cart))
-  });
-}
-
-// quantity button's action
-
-{
-  productInCart.addEventListener("click" , (event)=>{
-    const pluss = event.target.closest(".pluss-btn");
-    const miness = event.target.closest(".miness-btn");
-
-    if (pluss){
-      const product = productSelctor2(pluss.id , cart , "2");
-      product.quantity ++ ;
-      const count = document.getElementById(product.id + "1");
-      count.textContent = product.quantity ;
-
-      const totalValue = document.getElementById("total-price");
-      totalValue.textContent = `$${totalPrice(cart)}`;
-
-      const totalItem = document.getElementById("wishlist-count")
-      totalItem.textContent = totalItems(cart)
-    };
-    if (miness){
-      const product = productSelctor2(miness.id , cart , "3");
-      if (product.quantity > 1){
-        product.quantity -- ;
-        const count = document.getElementById(product.id + "1");
-        count.textContent = product.quantity ;
-  
-        const totalValue = document.getElementById("total-price");
-        totalValue.textContent = `$${totalPrice(cart)}`;
-
-        const totalItem = document.getElementById("wishlist-count")
-        totalItem.textContent = totalItems(cart)
-      }
-      localStorage.setItem("cart", JSON.stringify(cart))
-    };
-  });
-}
+// selcted product details pushed into local storage
 
 {
  
@@ -327,19 +164,89 @@ productInCart.addEventListener("click", (event) => {
     link.addEventListener("click", () => {
       const productId = link.closest(".product-cards").id;
 
-      const selctedProduct = products.find(
-        (product) => product.id === productId
-      );
+      const selctedProduct = productSelctor2(productId , products , "product-card")
+
 
       localStorage.setItem(
         "selectedProduct",
         JSON.stringify(selctedProduct)
       );
-      localStorage.setItem("cart", JSON.stringify(cart))
     });
   });
 }
 
 
+// add to cart button action
 
+{
+  const addToCartBtn = document.getElementsByClassName("add-to-cart")
+  Array.from(addToCartBtn).forEach((button) =>{
+    button.addEventListener("click",()=>{
+      const selctedProduct = productSelctor(button.id , products)
+      selctedProduct.quantity = 1;
+      cart.push(selctedProduct)
+      localStorage.setItem("cart", JSON.stringify(cart))
+    })
+  })
+};
 
+// plus and minus button's craetion
+
+{
+  const addToCartBtn = document.getElementsByClassName("add-to-cart");
+  Array.from(addToCartBtn).forEach((button) =>{
+    button.addEventListener("click" , () =>{
+      const id = button.id;
+      const productButtonCountainer = document.getElementById(id + "btn-ctn");
+      const product = productSelctor(id , cart);
+
+      plusMinesbutton(productButtonCountainer , product);
+
+      const addButton = document.getElementById(id);
+      addButton.classList.add("display-none")
+  })
+
+  });
+};
+
+// plus and minus button's action
+
+{
+  const product = document.getElementById("product-countainer")
+
+  product.addEventListener("click" , (event) =>{
+    const plus = event.target.closest(".plus-btn");
+    const minus = event.target.closest(".minus-btn");
+
+    if (plus){
+      const id = plus.id;
+      const product = productSelctor2(id , cart , "plus-btn");
+      product.quantity +=1 ;
+
+      quantityUpdate(product);      
+    };
+    if (minus){
+      const id = minus.id;
+      const product = productSelctor2(id , cart , "minus-btn");
+      product.quantity -=1 ;
+
+      quantityUpdate(product);
+
+      if ( product.quantity === 0){
+        const countainer = document.getElementById(product.id + "countainer");
+        countainer.classList.add("display-none");
+
+        const addToCartBtn = document.getElementById(product.id);
+        addToCartBtn.classList.remove("display-none");
+
+        const index = cart.findIndex((selctedProduct) =>{
+          return selctedProduct.id === product.id;
+        });
+
+        objectRemover(index);
+        console.log(cart)
+        localStorage.setItem("cart" , JSON.stringify(cart))
+      };
+    };
+  });
+}
