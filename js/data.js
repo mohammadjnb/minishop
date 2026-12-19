@@ -8,6 +8,7 @@ const productss = [
     upTitle: "AUDIO",
     subTitle: "Rich Sound, all-day comfort",
     quantity: 0,
+    visibility: true,
   },
   {
     id: "zkjyv",
@@ -18,6 +19,7 @@ const productss = [
     upTitle: "FOOT WEAR",
     subTitle: "Fresh steps, effortless style",
     quantity: 0,
+    visibility: true,
   },
   {
     id: "czcqw",
@@ -27,6 +29,7 @@ const productss = [
     upTitle: "ACCSESORIES",
     subTitle: "Timeless Looks For Everyday",
     quantity: 0,
+    visibility: true,
   },
   {
     id: "qobuz",
@@ -36,6 +39,7 @@ const productss = [
     upTitle: "LIFESTYLE",
     subTitle: "Made For Wherever You Go",
     quantity: 0,
+    visibility: true,
   },
 ];
 

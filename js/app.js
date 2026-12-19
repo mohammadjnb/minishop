@@ -6,7 +6,7 @@ const productInCart = document.getElementById("product-in-cart");
 
 // function's
 
-import { myCartShortCut , totalItems} from "./utils.js";
+import { myCartShortCut , totalItems , filterProduct} from "./utils.js";
 
 // product selector function
 
@@ -256,3 +256,20 @@ myCartShortCut();
 // total item's count
 
 totalItems(cart)
+
+// filter action
+
+{
+  const filters = document.getElementById("filter-bar");
+  filters.addEventListener("click", (event) =>{
+    const filter = event.target.closest(".filter");
+    if (!filter) return;
+
+    filterProduct(products , filter);
+
+    const wasActive = document.querySelector(".active-filter");
+    wasActive.classList.remove("active-filter");
+    filter.classList.add("active-filter")
+  });
+}
+

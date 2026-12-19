@@ -114,3 +114,22 @@ export function totalItems(cart) {
   const totalItemCount = document.getElementById("wishlist-count");
   totalItemCount.textContent = cart.length;
 }
+
+// product filter function
+
+export function filterProduct(products , filter){
+  products.forEach((product)=>{
+    const productCard = document.getElementById(product.id + "product-card")
+    product.visibility = false ;
+    productCard.classList.add("display-none")
+    if (filter.textContent.toUpperCase() === product.upTitle){
+      product.visibility = true ;
+    };
+    if (filter.textContent === "all"){
+      product.visibility = true ;
+    }
+    if (product.visibility){
+      productCard.classList.remove("display-none")
+    };
+  });
+};
