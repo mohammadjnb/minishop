@@ -6,7 +6,7 @@ const productInCart = document.getElementById("product-in-cart");
 
 // function's
 
-import { myCartShortCut } from "./utils.js";
+import { myCartShortCut , totalItems} from "./utils.js";
 
 // product selector function
 
@@ -63,12 +63,7 @@ function objectRemover(index) {
   }
 }
 
-// total item's in cart function
 
-function totalItems() {
-  const totalItemCount = document.getElementById("wishlist-count");
-  totalItemCount.textContent = cart.length;
-}
 
 // quantity update in product cards
 
@@ -184,7 +179,7 @@ myCartShortCut();
       };
       localStorage.setItem("cart", JSON.stringify(cart));
 
-      totalItems();
+      totalItems(cart);
     });
   });
 }
@@ -252,8 +247,12 @@ myCartShortCut();
         localStorage.setItem("cart", JSON.stringify(cart));
         console.log(cart);
 
-        totalItems();
+        totalItems(cart);
       }
     }
   });
 }
+
+// total item's count
+
+totalItems(cart)

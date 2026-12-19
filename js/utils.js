@@ -51,10 +51,12 @@ export function renderCartCards(cart){
         count.className = "m-8"
         plusButton.className = "plus-btn m-8"
         price.className = "m-16"
-    
+        
+        card.id = product.id + "card"
         removeButton.id =  product.id + "remove-btn"
         minusButton.id = product.id + "minus-btn"
         plusButton.id = product.id + "plus-btn"
+        count.id = product.id +"count"
     
         name.textContent = product.name
         removeButton.textContent = "remove"
@@ -65,3 +67,50 @@ export function renderCartCards(cart){
         totalPriceElement.textContent = `$${totalPrice(cart)}`
     });
 };
+
+// product selector function
+
+export function productSelctor(selctor, a) {
+  const selctedProduct = a.find((product) => {
+    return product.id == selctor;
+  });
+  return selctedProduct;
+}
+
+export function productSelctor2(selctor, a, x) {
+  const selctedProduct = a.find((product) => {
+    return product.id + x == selctor;
+  });
+  return selctedProduct;
+}
+
+// object remover from array function
+
+export function objectRemover(index ,cart) {
+  if (index !== -1) {
+    cart.splice(index, 1);
+  }
+}
+
+// shopping cart display changer
+
+export function displayChanger(cart){
+    const emptyState = document.getElementById("empty-state")
+    const productInCart = document.getElementById("product-in-cart")
+
+    if (cart.length === 0){
+        emptyState.classList.remove("display-none")
+        productInCart.classList.add("display-none")
+    };
+    if (cart.length !== 0){
+        productInCart.classList.remove("display-none")
+        emptyState.classList.add("display-none")
+    };
+};
+
+// total item's in cart function
+
+export function totalItems(cart) {
+  const totalItemCount = document.getElementById("wishlist-count");
+  totalItemCount.textContent = cart.length;
+}
