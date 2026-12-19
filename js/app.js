@@ -6,7 +6,7 @@ const productInCart = document.getElementById("product-in-cart");
 
 // function's
 
-import { myCartShortCut , totalItems , filterProduct} from "./utils.js";
+import { myCartShortCut , totalItems , filterProduct , productSearcher , searchResult ,searchCancel} from "./utils.js";
 
 // product selector function
 
@@ -273,3 +273,25 @@ totalItems(cart)
   });
 }
 
+// search action
+
+{
+  const searchBtn = document.getElementById("search-btn");
+  const search = document.getElementById("search");
+  let count = 0;
+  searchBtn.addEventListener("click",()=>{
+    count ++;
+    if (count%2 === 0){
+      const searchValue = search.value;
+      const result = productSearcher(products , searchValue);
+      
+      searchResult(products)
+      searchBtn.id = "search-cancel"
+    };
+    if (count%2 === 1){
+      searchCancel(products)
+      searchBtn.id = "search-btn"
+      search.value = ""
+    };
+  });
+}

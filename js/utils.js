@@ -133,3 +133,35 @@ export function filterProduct(products , filter){
     };
   });
 };
+
+// search function
+
+export function productSearcher (products , searchValue){
+  const result = products.filter((product) => {
+    return product.name.toLowerCase().includes(searchValue.toLowerCase());
+  });
+  result.forEach((product) =>{
+    product.visibility = false ;
+  });
+  return result ;
+};
+
+export function searchResult (products){
+  products.forEach((product)=>{
+    const productCard = document.getElementById(product.id + "product-card")
+    product.visibility = !product.visibility;
+    if (!product.visibility){
+      productCard.classList.add("display-none")
+    }
+  });
+};
+
+export function searchCancel (products){
+  products.forEach((product)=>{
+    if (!product.visibility){
+      product.visibility = true;
+      const productCard = document.getElementById(product.id + "product-card")
+      productCard.classList.remove("display-none")
+    };
+  });
+};
