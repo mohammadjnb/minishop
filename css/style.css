@@ -180,9 +180,7 @@ h2 span{
 #empty-state p{
     text-transform: capitalize;
 }
-#product-in-cart{
-    display: none;
-}
+
 
 /* shopping cart whith product in it */
 

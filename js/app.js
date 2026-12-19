@@ -53,14 +53,7 @@ function plusMinesbutton(btnCtn, product) {
   plusBtn.textContent = "+";
 }
 
-// total price function
 
-function totalPrice() {
-  const total = cart.reduce((sum, selcted) => {
-    return (sum = sum + selcted.price * selcted.quantity);
-  }, 0);
-  return total;
-}
 
 // object remover from array function
 
