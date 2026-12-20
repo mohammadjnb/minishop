@@ -101,7 +101,7 @@ myCartShortCut();
     const link = creatCards.appendChild(creatLink);
     link.className = "product-detial-link";
 
-    const url = new URL("./product-detail.html", window.location.href);
+    const url = new URL("./pages/product-detail.html", window.location.href);
     url.searchParams.set("product", product.id);
     url.searchParams.set("name", product.name);
 
@@ -280,7 +280,6 @@ totalItems(cart)
   const search = document.getElementById("search");
   let count = 0;
   searchBtn.addEventListener("click",()=>{
-    count ++;
     if (count%2 === 0){
       const searchValue = search.value;
       const result = productSearcher(products , searchValue);
@@ -293,5 +292,6 @@ totalItems(cart)
       searchBtn.id = "search-btn"
       search.value = ""
     };
+    count ++;
   });
 }

@@ -104,12 +104,18 @@ h2 span{
     background-color: #375c3f !important;
     border: none !important;
 }
+.search-bar{
+    position: relative;
+}
 #search-btn{
     background-color: #375c3f;
     border: none;
     width: 30px;
     height: 30px;
     border-radius: 100%;
+    position: absolute;
+    left: 149px;
+    top: 1px;
 }
 #search-cancel{
     background-color: darkred;
@@ -117,14 +123,13 @@ h2 span{
     width: 30px;
     height: 30px;
     border-radius: 100%;
+    position: absolute;
 }
 #search{
     border: none;
     border-radius: 20px;
 }
-#search::placeholder{
-    text-align: right;
-}
+
 
 
 /* product countainer */

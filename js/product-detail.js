@@ -6,7 +6,7 @@ import { productsMoreDetail } from "./data.js"
 
 // function's
 
-import { myCartShortCut } from "./utils.js";
+import { myCartShortCut2 } from "./utils.js";
 import { homePageShortCut } from "./utils.js";
 
 // product finder in array with id ------ a stand's for array
@@ -36,7 +36,7 @@ function cartCounter(){
 
 // mycart shortcut
 
-myCartShortCut();
+myCartShortCut2();
 homePageShortCut();
 
 // product section generator
@@ -73,11 +73,11 @@ homePageShortCut();
 // product image's code 
 
 (function (){
-    const activeImage = document.querySelector(".active-img")
-    activeImage.src = selctedProduct.image
-
     const product = productFinder(selctedProduct.id , productsMoreDetail)
-    
+
+    const activeImage = document.querySelector(".active-img")
+    activeImage.src = product.image1
+
     const firstImage = document.getElementById("first-image")
     firstImage.src = product.image1
 
