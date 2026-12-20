@@ -286,6 +286,8 @@ totalItems(cart)
       
       searchResult(products)
       searchBtn.id = "search-cancel"
+
+      console.log(result)
     };
     if (count%2 === 1){
       searchCancel(products)

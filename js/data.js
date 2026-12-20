@@ -9,7 +9,9 @@ const productss = [
     image: "./assets/imgs/headphones.jpg",
     price: 50,
     upTitle: "AUDIO",
-    subTitle: "Rich sound, all-day comfort"
+    subTitle: "Rich sound, all-day comfort",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "aud02",
@@ -18,7 +20,9 @@ const productss = [
     image: "./assets/imgs/speaker.jpg",
     price: 65,
     upTitle: "AUDIO",
-    subTitle: "Powerful sound, portable design"
+    subTitle: "Powerful sound, portable design",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "aud03",
@@ -27,7 +31,9 @@ const productss = [
     image: "./assets/imgs/studio-headphones.jpg",
     price: 90,
     upTitle: "AUDIO",
-    subTitle: "Clear sound for every detail"
+    subTitle: "Clear sound for every detail",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "aud04",
@@ -36,7 +42,9 @@ const productss = [
     image: "./assets/imgs/earbuds.jpg",
     price: 40,
     upTitle: "AUDIO",
-    subTitle: "Compact design, immersive sound"
+    subTitle: "Compact design, immersive sound",
+    visibility: true,
+    quantity:0,
   },
 
   // FOOT WEAR
@@ -47,7 +55,9 @@ const productss = [
     image: "./assets/imgs/sneakers.jpg",
     price: 80,
     upTitle: "FOOT WEAR",
-    subTitle: "Comfort meets everyday style"
+    subTitle: "Comfort meets everyday style",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "sho02",
@@ -56,7 +66,9 @@ const productss = [
     image: "./assets/imgs/running-shoes.jpg",
     price: 95,
     upTitle: "FOOT WEAR",
-    subTitle: "Lightweight support for every run"
+    subTitle: "Lightweight support for every run",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "sho03",
@@ -65,7 +77,9 @@ const productss = [
     image: "./assets/imgs/leather-shoes.jpg",
     price: 110,
     upTitle: "FOOT WEAR",
-    subTitle: "Timeless style and premium comfort"
+    subTitle: "Timeless style and premium comfort",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "sho04",
@@ -74,7 +88,9 @@ const productss = [
     image: "./assets/imgs/canvas-shoes.jpg",
     price: 55,
     upTitle: "FOOT WEAR",
-    subTitle: "Simple style for everyday wear"
+    subTitle: "Simple style for everyday wear",
+    visibility: true,
+    quantity:0,
   },
 
   // ACCESSORIES
@@ -85,7 +101,9 @@ const productss = [
     image: "./assets/imgs/watch.jpg",
     price: 120,
     upTitle: "ACCESSORIES",
-    subTitle: "A timeless addition to your style"
+    subTitle: "A timeless addition to your style",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "acc02",
@@ -94,7 +112,9 @@ const productss = [
     image: "./assets/imgs/backpack.jpg",
     price: 35,
     upTitle: "ACCESSORIES",
-    subTitle: "Smart storage for daily adventures"
+    subTitle: "Smart storage for daily adventures",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "acc03",
@@ -103,7 +123,9 @@ const productss = [
     image: "./assets/imgs/wallet.jpg",
     price: 30,
     upTitle: "ACCESSORIES",
-    subTitle: "Minimal design, everyday convenience"
+    subTitle: "Minimal design, everyday convenience",
+    visibility: true,
+    quantity:0,
   },
   {
     id: "acc04",
@@ -112,7 +134,9 @@ const productss = [
     image: "./assets/imgs/sunglasses.jpg",
     price: 45,
     upTitle: "ACCESSORIES",
-    subTitle: "Complete your look with confidence"
+    subTitle: "Complete your look with confidence",
+    visibility: true,
+    quantity:0,
   }
 ];
 
